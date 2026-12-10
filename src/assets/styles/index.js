@@ -123,7 +123,7 @@ export const NewsSection = styled.section`
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     font-weight: 400;
     margin-bottom: 2rem;
     font-family: 'Roboto', sans-serif;
@@ -185,7 +185,7 @@ export const NewsSection = styled.section`
 
   @media (max-width: 768px) {
     h1 {
-      font-size: 2rem;
+      font-size: 1.6rem;
     }
   }
 `;
@@ -200,11 +200,21 @@ export const PapersSection = styled.section`
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     font-weight: 400;
     margin-bottom: 0.7rem;
     font-family: 'Roboto', sans-serif;
     color: #000;
+  }
+
+  .presentations-heading {
+    margin-top: 2rem;
+  }
+
+  .paper-legend {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.5rem;
   }
 
   .paper-item {
@@ -279,7 +289,7 @@ export const PapersSection = styled.section`
 
   @media (max-width: 768px) {
     h1 {
-      font-size: 2rem;
+      font-size: 1.6rem;
     }
 
     .paper-item {

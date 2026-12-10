@@ -1,20 +1,19 @@
-import { useState } from "react";
 import { NewsSection } from "../../assets/styles";
 
 const newsItems = [
   {
     id: 7,
-    date: "Nov 2026",
+    date: "Oct. 2026",
     description: (
       <>
-        Our paper &quot;<em>Occlusion for Free: Detecting Occlusion from the Disagreement Between Two Monocular Distance Cues</em>&quot; was accepted at the GlobalSouthAI Workshop @ NeurIPS 2026, and will be presented as a poster on Dec 10, 2026.{" "}
+        Our paper &quot;<em>Occlusion for Free: Detecting Occlusion from the Disagreement Between Two Monocular Distance Cues</em>&quot; was accepted as a poster at the GlobalSouthAI Workshop, NeurIPS 2026.{" "}
         <a href="https://arxiv.org/abs/2611.06899" target="_blank" rel="noopener noreferrer">[arXiv]</a>
       </>
     ),
   },
   {
     id: 6,
-    date: "Sept 2026",
+    date: "Sep. 2026",
     description: (
       <>
         Our paper on real-time maize leaf disease detection using Raspberry Pi 5 and YOLOv8 was published in <em>Tehnički glasnik</em>.{" "}
@@ -23,11 +22,21 @@ const newsItems = [
     ),
   },
   {
-    id: 5,
-    date: "June 2026",
+    id: 8,
+    date: "Aug. 2026",
     description: (
       <>
-        Our poster &quot;<em>A Stone Against Goliath: Addressing Occlusion Without LiDAR on Resource-Constrained Robots</em>&quot; was accepted at the WiML Symposium @ ICML 2026.{" "}
+        Received a registration grant to attend the Deep Learning Indaba 2026 in Nigeria.{" "}
+        <a href="https://deeplearningindaba.com/2026/" target="_blank" rel="noopener noreferrer">[Indaba]</a>
+      </>
+    ),
+  },
+  {
+    id: 5,
+    date: "Jun. 2026",
+    description: (
+      <>
+        Our poster &quot;<em>A Stone Against Goliath: Addressing Occlusion Without LiDAR on Resource-Constrained Robots</em>&quot; was accepted at the WiML Symposium, ICML 2026.{" "}
         <a href="/posters/2026_ICML-WiML_Stone-Against-Goliath_Poster.pdf" target="_blank" rel="noopener noreferrer">[Poster]</a>{" "}
         <a href="https://icml.cc/virtual/2026/76538" target="_blank" rel="noopener noreferrer">[ICML]</a>
       </>
@@ -35,7 +44,7 @@ const newsItems = [
   },
   {
     id: 4,
-    date: "April 2026",
+    date: "Apr. 2026",
     description: (
       <>
         Our paper on attention-enhanced YOLOv8 for crack detection and segmentation was published in the <em>Kurdistan Journal of Applied Research</em>.{" "}
@@ -45,7 +54,7 @@ const newsItems = [
   },
   {
     id: 3,
-    date: "Sept 2025",
+    date: "Sep. 2025",
     description: (
       <>
         Our paper on multilingual audio transcription and translation into selected native languages was presented at the 2nd Asia Pacific Conference on Innovation in Technology (APCIT) in Mysore, India, and published in IEEE Xplore.{" "}
@@ -55,7 +64,7 @@ const newsItems = [
   },
   {
     id: 2,
-    date: "Sept 2024",
+    date: "Sep. 2024",
     description: (
       <>
         Graduated with First Class Honours in Mechatronics Engineering from FUNAAB as the department&apos;s Best Graduating Student, and received the Prof. L. O. Kehinde Award for Best Graduating Student in System Modelling and Simulation.
@@ -64,7 +73,7 @@ const newsItems = [
   },
   {
     id: 1,
-    date: "July 2024",
+    date: "Jul. 2024",
     description: (
       <>
         Recognized as the Best 400 Level Student in the College of Engineering, FUNAAB, for the 2022/2023 session.
@@ -73,48 +82,16 @@ const newsItems = [
   },
 ];
 
-// Group items by the year in their date ("Sept 2026" -> "2026"), keeping newest-first order.
-const groupNewsByYear = (items) => {
-  const groups = new Map();
-  items.forEach((item) => {
-    const year = item.date.match(/\d{4}/)[0];
-    if (!groups.has(year)) groups.set(year, []);
-    groups.get(year).push(item);
-  });
-  return groups;
-};
-
-const groupedNews = groupNewsByYear(newsItems);
-const years = [...groupedNews.keys()];
-
 const News = () => {
-  const [activeYear, setActiveYear] = useState(years[0]);
-
   return (
     <NewsSection id="news">
       <h1>News</h1>
-      <div className="year-tabs" role="tablist">
-        {years.map((year) => (
-          <button
-            key={year}
-            type="button"
-            role="tab"
-            aria-selected={activeYear === year}
-            className={`year-tab${activeYear === year ? " active" : ""}`}
-            onClick={() => setActiveYear(year)}
-          >
-            {year}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel">
-        {groupedNews.get(activeYear).map((item) => (
-          <div key={item.id} className="news-item">
-            <span className="date">{item.date}:</span>
-            <span className="description">{item.description}</span>
-          </div>
-        ))}
-      </div>
+      {newsItems.map((item) => (
+        <div key={item.id} className="news-item">
+          <span className="date">{item.date}:</span>
+          <span className="description">{item.description}</span>
+        </div>
+      ))}
     </NewsSection>
   );
 };

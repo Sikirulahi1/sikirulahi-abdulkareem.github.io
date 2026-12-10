@@ -88,12 +88,13 @@ const Nav = () => {
             News
           </Link>
 
+          {/* Blog hidden until the first post is ready; the /blog page still exists.
           <Link
             to="/blog"
             className={location.pathname === '/blog' ? 'active' : ''}
           >
             Blog
-          </Link>
+          </Link> */}
         </nav>
       </div>
     </NavBar>
