@@ -40,3 +40,11 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Keep section headings below the sticky menu bar (about 75px tall) when the menu scrolls to them */
+#hero,
+#publications,
+#presentations,
+#news {
+  scroll-margin-top: 75px;
+}
